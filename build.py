@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""SizeCraft static site builder — generates index + 20 SEO pages + sitemap."""
+import os, json
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+BRAND = "SizeCraft"
+BASE = "https://chanix.github.io/sizecraft"  # free GitHub Pages URL; switch to custom/Cloudflare domain later
+
+PAGES = [
+    ("compress-image-to-20kb", 20, None),
+    ("compress-image-to-30kb", 30, None),
+    ("compress-image-to-50kb", 50, None),
+    ("compress-image-to-100kb", 100, None),
+    ("compress-image-to-150kb", 150, None),
+    ("compress-image-to-200kb", 200, None),
+    ("compress-image-to-300kb", 300, None),
+    ("compress-image-to-500kb", 500, None),
+    ("compress-image-to-1000kb", 1000, None),
+    ("compress-jpg-to-100kb", 100, None),
+    ("compress-jpg-to-200kb", 200, None),
+    ("compress-png-to-100kb", 100, None),
+    ("compress-png-to-500kb", 500, None),
+    ("compress-photo-to-50kb", 50, None),
+    ("reduce-photo-size-to-100kb", 100, None),
+    ("resize-image-to-100kb", 100, None),
+    ("compress-image-for-visa-application", 200, (
+        "Compress Image for Visa Application — to 200 KB",
+        "Visa portals often cap uploads at a few hundred KB. Shrink your photo to fit — in your browser, without uploading it anywhere.")),
+    ("compress-image-for-exam-form", 100, (
+        "Compress Image for Exam Application Form — to 100 KB",
+        "Exam registration forms usually demand a photo under 50–200 KB with strict jpeg uploads. Get it under the limit in one click.")),
+    ("compress-image-for-job-application", 200, (
+        "Compress Image for Job Application — to 200 KB",
+        "Job portals reject oversized resumes photos and scans. Compress them to 200 KB without uploading your personal documents.")),
+    ("compress-passport-photo", 100, (
+        "Compress Passport Photo — to 100 KB",
+        "Passport and ID photo uploads come with small size limits. Compress the photo to 100 KB in your browser — nothing is uploaded.")),
+]
+
+TITLE_OVERRIDE = {s: (t, d) for s, k, ov in PAGES if ov for t, d in [ov]}
+KB_OF = {s: k for s, k, ov in PAGES}
+
+
+def default_title(slug):
+    return slug.replace("-", " ").title().replace("Kb", "KB").replace("Mb", "MB")
+
+
+NAV_LINKS = ["compress-image-to-100kb", "compress-image-to-50kb", "compress-photo-to-50kb", "compress-jpg-to-100kb"]
+
+
+def faq_block(kb):
+    items = [
+        ("Is my image uploaded to a server?",
+         "No. The compressor runs entirely in your browser with the Canvas API. Your files never leave your device — there is no server to send them to."),
+        (f"What if {kb} KB is too small for the image?",
+         "The tool first lowers JPEG quality until it fits, then reduces image dimensions if needed. If it still cannot reach the target, you'll see a clear message."),
+        ("Which formats are supported?",
+         "Anything your browser can decode — JPG, PNG, WebP and AVIF. The output is always a universally compatible JPEG."),
+    ]
+    return "\n".join(
+        f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items
+    )
+
+
+def related_links(slug):
+    picks = [p for p in NAV_LINKS if p != slug] + ["compress-image-to-20kb", "compress-image-to-200kb", "compress-image-to-500kb"]
+    seen, out = set(), []
+    for p in picks:
+        if p not in seen and p != slug and p in KB_OF and len(out) < 6:
+            seen.add(p)
+            t = TITLE_OVERRIDE.get(p, (default_title(p), ""))[0]
+            out.append(f'<a href="{p}.html">{t}</a>')
+    return '<div class="grid">' + "".join(out) + "</div>"
+
+
+def page(slug, kb, title, desc, lead):
+    canonical = f"{BASE}/{slug}.html"
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": f"{title} — {BRAND}",
+        "url": canonical,
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser)",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }
+    nl = "".join(
+        f'<a href="{s}.html">{TITLE_OVERRIDE.get(s, (default_title(s), ""))[0][:28]}</a>' for s in NAV_LINKS
+    )
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} — {BRAND}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canonical}">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Size<span>Craft</span></a>
+  <nav class="top"><a href="index.html">All tools</a>{nl}</nav>
+</div></header>
+<main class="wrap">
+  <h1>{title}</h1>
+  <p class="lead">{lead}</p>
+  <section class="tool" data-target-kb="{kb}">
+    <div id="drop" class="dropzone"><div class="dz-hint">Drop images here, or click to browse</div></div>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+    <div class="row">
+      <label>Target size (KB): <input id="target" type="number" min="5" max="20480" value="{kb}"></label>
+      <button id="go" disabled>Compress</button>
+    </div>
+    <ul id="results" class="results"></ul>
+    <p class="note">100% in your browser — files are never uploaded. Free, no sign-up, no watermark.</p>
+  </section>
+
+  <section class="content">
+    <h2>How to compress an image to {kb} KB</h2>
+    <ol>
+      <li>Drop your photo into the box above (or click to browse).</li>
+      <li>The target size is already set to {kb} KB — press <strong>Compress</strong>.</li>
+      <li>The tool lowers JPEG quality and, only if needed, scales the image down until it fits under {kb} KB.</li>
+      <li>Download the result. Your file never leaves your device.</li>
+    </ol>
+    <h2>Why use {BRAND}</h2>
+    <ul>
+      <li><strong>No upload.</strong> Compression runs 100% in your browser, so private photos stay on your computer.</li>
+      <li><strong>Exact size.</strong> Set any limit in KB — the tool finds the best quality that still fits.</li>
+      <li><strong>Free, no sign-up.</strong> No account, no watermark, no limits.</li>
+    </ul>
+    <h2>FAQ</h2>
+    {faq_block(kb)}
+    <h2>Related tools</h2>
+    {related_links(slug)}
+  </section>
+</main>
+<footer><div class="wrap">© 2026 {BRAND} · <a href="index.html">All tools</a></div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
+"""
+
+
+def index_page():
+    grid = "".join(
+        f'<a href="{s}.html">{TITLE_OVERRIDE.get(s, (default_title(s), ""))[0]}</a>' for s, _, _ in PAGES
+    )
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": BRAND,
+        "url": BASE + "/",
+    }
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress Image to Exact KB Size — Free &amp; Private | {BRAND}</title>
+<meta name="description" content="Compress images to an exact size (20 KB, 50 KB, 100 KB, 200 KB, 500 KB…) in your browser. No upload, no sign-up, free.">
+<link rel="canonical" href="{BASE}/">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{json.dumps(ld)}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Size<span>Craft</span></a>
+  <nav class="top"><a href="index.html">All tools</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Compress an image to an exact KB size</h1>
+  <p class="lead">Pick a target (20 KB, 50 KB, 100 KB, 200 KB, 500 KB…) and the image is compressed in your browser until it fits — no upload, no sign-up, free.</p>
+  <section class="tool" data-target-kb="100">
+    <div id="drop" class="dropzone"><div class="dz-hint">Drop images here, or click to browse</div></div>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+    <div class="row">
+      <label>Target size (KB): <input id="target" type="number" min="5" max="20480" value="100"></label>
+      <button id="go" disabled>Compress</button>
+    </div>
+    <ul id="results" class="results"></ul>
+    <p class="note">100% in your browser — files are never uploaded. Free, no sign-up, no watermark.</p>
+  </section>
+  <section class="content">
+    <h2>Popular targets</h2>
+    <div class="grid">{grid}</div>
+    <h2>How it works</h2>
+    <p>Your browser re-encodes the image with a lower JPEG quality; if that is not enough, it also reduces the dimensions. The final file is always at or under your target size.</p>
+    <h2>FAQ</h2>
+    {faq_block(100)}
+  </section>
+</main>
+<footer><div class="wrap">© 2026 {BRAND} · <a href="index.html">All tools</a></div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
+"""
+
+
+def main():
+    urls = [BASE + "/"]
+    with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+        f.write(index_page())
+    for slug, kb, ov in PAGES:
+        t = TITLE_OVERRIDE.get(slug, (default_title(slug), None))
+        title = t[0]
+        desc = t[1] or f"Compress an image to {kb} KB free — in your browser, no upload, no sign-up. Perfect for upload forms with strict size limits."
+        lead = t[1] or f"Shrink any photo under {kb} KB without uploading it. Runs 100% on your device."
+        if slug.startswith("compress-jpg"):
+            lead = f"Compress a JPG photo under {kb} KB in your browser — no upload, best quality that fits."
+        if slug.startswith("compress-png"):
+            lead = f"Compress a PNG image under {kb} KB in your browser — no upload. Output is JPEG for smallest size."
+        with open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8") as f:
+            f.write(page(slug, kb, title, desc, lead))
+        urls.append(f"{BASE}/{slug}.html")
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in urls:
+        sm.append(f"  <url><loc>{u}</loc></url>")
+    sm.append("</urlset>")
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write("\n".join(sm))
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    print("built", len(urls), "urls")
+
+
+if __name__ == "__main__":
+    main()

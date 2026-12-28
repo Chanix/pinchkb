@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chanix.github.io/sizecraft/sitemap.xml
