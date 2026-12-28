@@ -150,13 +150,13 @@ def page(slug, kb, title, desc, lead):
     <ol>
       <li>Drop your photo into the box above (or click to browse).</li>
       <li>The target size is already set to {kb} KB — press <strong>Compress</strong>.</li>
-      <li>The tool lowers JPEG quality and, only if needed, scales the image down until it fits under {kb} KB.</li>
+      <li>We search for the highest quality that still fits under {kb} KB — shrinking the image only when quality alone cannot get there.</li>
       <li>Download the result. Your file never leaves your device.</li>
     </ol>
     <h2>Why use {BRAND}</h2>
     <ul>
-      <li><strong>No upload.</strong> Compression runs 100% in your browser, so private photos stay on your computer.</li>
-      <li><strong>Exact size.</strong> Set any limit in KB — the tool finds the best quality that still fits.</li>
+      <li><strong>You set the limit — we solve for it.</strong> Tell us the maximum size and the format; we pick the encoder settings (and shrink only if we must) to return the best-looking file that still fits.</li>
+      <li><strong>No upload.</strong> All of it runs in your browser, so private photos stay on your computer.</li>
       <li><strong>Free, no sign-up.</strong> No account, no watermark, no limits.</li>
     </ul>
     <h2>FAQ</h2>
@@ -187,8 +187,8 @@ def index_page():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compress Image to Exact KB Size — Free &amp; Private | {BRAND}</title>
-<meta name="description" content="Compress images to an exact size (20 KB, 50 KB, 100 KB, 200 KB, 500 KB…) in your browser. No upload, no sign-up, free.">
+<title>Compress an Image to an Exact KB Size — Best Quality That Fits | {BRAND}</title>
+<meta name="description" content="Tell us the size limit — 20 KB, 50 KB, 100 KB, 200 KB, 500 KB — and get the best-quality JPEG that still fits. Runs in your browser; nothing is uploaded.">
 <link rel="canonical" href="{BASE}/">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">{json.dumps(ld)}</script>
@@ -200,7 +200,7 @@ def index_page():
 </div></header>
 <main class="wrap">
   <h1>Compress an image to an exact KB size</h1>
-  <p class="lead">Pick a target (20 KB, 50 KB, 100 KB, 200 KB, 500 KB…) and the image is compressed in your browser until it fits — no upload, no sign-up, free.</p>
+  <p class="lead">Tell us the limit — 20 KB, 50 KB, 100 KB, 200 KB, 500 KB… — and we return the best-quality JPEG that still fits. No upload, no sign-up, free.</p>
   <section class="tool" data-target-kb="100">
     <div id="drop" class="dropzone"><div class="dz-hint">Drop images here, or click to browse</div></div>
     <input type="file" id="file" accept="image/*" multiple hidden>
@@ -215,7 +215,7 @@ def index_page():
     <h2>Popular targets</h2>
     <div class="grid">{grid}</div>
     <h2>How it works</h2>
-    <p>Your browser re-encodes the image with a lower JPEG quality; if that is not enough, it also reduces the dimensions. The final file is always at or under your target size.</p>
+    <p>You name the limit. We search for the highest quality that still fits at or under it, and only reduce the image dimensions when quality alone cannot get there. The output is always at or under your target size — the encoder, the settings and the math are our problem.</p>
     <h2>FAQ</h2>
     {faq_block(100)}
   </section>
@@ -282,8 +282,8 @@ def main():
     for slug, kb, ov in PAGES:
         t = TITLE_OVERRIDE.get(slug, (default_title(slug), None))
         title = t[0]
-        desc = t[1] or f"Compress an image to {kb} KB free — in your browser, no upload, no sign-up. Perfect for upload forms with strict size limits."
-        lead = t[1] or f"Shrink any photo under {kb} KB without uploading it. Runs 100% on your device."
+        desc = t[1] or f"Compress an image to {kb} KB or less — tell us the limit and we return the best-quality JPEG that fits, in your browser. No upload, no sign-up."
+        lead = t[1] or f"Your limit: {kb} KB. We find the best-quality JPEG that still fits under it — right in your browser, nothing uploaded."
         if slug.startswith("compress-jpg"):
             lead = f"Compress a JPG photo under {kb} KB in your browser — no upload, best quality that fits."
         if slug.startswith("compress-png"):
