@@ -137,7 +137,7 @@ def page(slug, kb, title, desc, lead):
     {related_links(slug)}
   </section>
 </main>
-<footer><div class="wrap">© 2026 {BRAND} · <a href="index.html">All tools</a></div></footer>
+<footer><div class="wrap">© 2026 {BRAND} · <a href="index.html">All tools</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>
@@ -192,8 +192,53 @@ def index_page():
     {faq_block(100)}
   </section>
 </main>
-<footer><div class="wrap">© 2026 {BRAND} · <a href="index.html">All tools</a></div></footer>
+<footer><div class="wrap">© 2026 {BRAND} · <a href="index.html">All tools</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
 <script src="assets/app.js"></script>
+</body>
+</html>
+"""
+
+
+PRIVACY_BODY = """<p>SizeCraft is a browser-based tool. Files you select are processed entirely on your device using the browser's Canvas API. They are never uploaded, stored, or transmitted to any server.</p>
+<h2>What we collect</h2>
+<p>Nothing. SizeCraft has no server, no accounts, no analytics, no cookies and no advertising trackers. We do not collect personal data.</p>
+<h2>Third parties</h2>
+<p>The site is hosted on GitHub Pages, which may keep standard server logs (IP address, user agent) as described in GitHub's privacy statement. We do not have access to those logs.</p>
+<h2>Contact</h2>
+<p>Questions: <a href="mailto:chanix@qq.com">chanix@qq.com</a></p>"""
+
+TERMS_BODY = """<p>SizeCraft is provided free of charge, "as is", without warranty of any kind. Use it at your own risk.</p>
+<h2>Use</h2>
+<p>You may use SizeCraft for personal or commercial work. Do not attempt to abuse the service.</p>
+<h2>No liability</h2>
+<p>We are not responsible for any loss of data, quality loss or other damage resulting from use of the tool. Keep backups of your original files.</p>
+<h2>Changes</h2>
+<p>These terms may change without notice.</p>
+<h2>Contact</h2>
+<p><a href="mailto:chanix@qq.com">chanix@qq.com</a></p>"""
+
+
+def legal_page(title, body):
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} — {BRAND}</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Size<span>Craft</span></a>
+  <nav class="top"><a href="index.html">All tools</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>{title}</h1>
+  <section class="content">
+    {body}
+  </section>
+</main>
+<footer><div class="wrap">© 2026 {BRAND} · <a href="index.html">All tools</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
 </body>
 </html>
 """
@@ -201,6 +246,9 @@ def index_page():
 
 def main():
     urls = [BASE + "/"]
+    for fn, t, b in (("privacy.html", "Privacy Policy", PRIVACY_BODY), ("terms.html", "Terms of Use", TERMS_BODY)):
+        with open(os.path.join(ROOT, fn), "w", encoding="utf-8") as f:
+            f.write(legal_page(t, b))
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(index_page())
     for slug, kb, ov in PAGES:
