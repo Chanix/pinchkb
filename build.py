@@ -35,6 +35,22 @@ PAGES = [
     ("compress-passport-photo", 100, (
         "Compress Passport Photo — to 100 KB",
         "Passport and ID photo uploads come with small size limits. Compress the photo to 100 KB in your browser — nothing is uploaded.")),
+    ("compress-image-to-10kb", 10, None),
+    ("compress-photo-to-20kb", 20, None),
+    ("reduce-photo-size-to-20kb", 20, None),
+    ("reduce-photo-size-to-50kb", 50, None),
+    ("compress-jpeg-to-20kb", 20, None),
+    ("compress-jpeg-to-50kb", 50, None),
+    ("compress-jpeg-to-100kb", 100, None),
+    ("compress-png-to-50kb", 50, None),
+    ("compress-png-to-200kb", 200, None),
+    ("compress-signature-to-20kb", 20, None),
+    ("compress-signature-to-30kb", 30, None),
+    ("compress-signature-to-50kb", 50, None),
+    ("compress-image-for-ssc-exam", 50, ("Compress Image for SSC Exam Form — to 50 KB",
+        "SSC and other government exam portals ask for small photo and signature uploads. Compress them to 50 KB in your browser — nothing is uploaded.")),
+    ("compress-image-for-tnpsc", 50, ("Compress Image for TNPSC Application — to 50 KB",
+        "TNPSC application portals have strict photo size limits. Compress your photo to 50 KB in your browser — nothing is uploaded.")),
 ]
 
 TITLE_OVERRIDE = {s: (t, d) for s, k, ov in PAGES if ov for t, d in [ov]}
@@ -48,8 +64,8 @@ def default_title(slug):
 NAV_LINKS = ["compress-image-to-100kb", "compress-image-to-50kb", "compress-photo-to-50kb", "compress-jpg-to-100kb"]
 
 
-def faq_block(kb):
-    items = [
+def faq_items(kb):
+    return [
         ("Is my image uploaded to a server?",
          "No. The compressor runs entirely in your browser with the Canvas API. Your files never leave your device — there is no server to send them to."),
         (f"What if {kb} KB is too small for the image?",
@@ -57,8 +73,11 @@ def faq_block(kb):
         ("Which formats are supported?",
          "Anything your browser can decode — JPG, PNG, WebP and AVIF. The output is always a universally compatible JPEG."),
     ]
+
+
+def faq_block(kb):
     return "\n".join(
-        f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items
+        f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq_items(kb)
     )
 
 
@@ -75,7 +94,7 @@ def related_links(slug):
 
 def page(slug, kb, title, desc, lead):
     canonical = f"{BASE}/{slug}.html"
-    ld = {
+    ld = [{
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": f"{title} — {BRAND}",
@@ -83,7 +102,14 @@ def page(slug, kb, title, desc, lead):
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any (browser)",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-    }
+    }, {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in faq_items(kb)
+        ],
+    }]
     nl = "".join(
         f'<a href="{s}.html">{TITLE_OVERRIDE.get(s, (default_title(s), ""))[0][:28]}</a>' for s in NAV_LINKS
     )
