@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""SizeCraft static site builder — generates index + 20 SEO pages + sitemap."""
+"""KiloPress static site builder — generates index + 20 SEO pages + sitemap."""
 import os, json
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-BRAND = "SizeCraft"
-BASE = "https://chanix.github.io/sizecraft"  # free GitHub Pages URL; switch to custom/Cloudflare domain later
+BRAND = "KiloPress"
+BASE = "https://chanix.github.io/kilopress"  # free GitHub Pages URL; switch to custom/Cloudflare domain later
 
 PAGES = [
     ("compress-image-to-20kb", 20, None),
@@ -100,7 +100,7 @@ def page(slug, kb, title, desc, lead):
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html">Size<span>Craft</span></a>
+  <a class="brand" href="index.html">Kilo<span>Press</span></a>
   <nav class="top"><a href="index.html">All tools</a>{nl}</nav>
 </div></header>
 <main class="wrap">
@@ -167,7 +167,7 @@ def index_page():
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html">Size<span>Craft</span></a>
+  <a class="brand" href="index.html">Kilo<span>Press</span></a>
   <nav class="top"><a href="index.html">All tools</a></nav>
 </div></header>
 <main class="wrap">
@@ -199,17 +199,17 @@ def index_page():
 """
 
 
-PRIVACY_BODY = """<p>SizeCraft is a browser-based tool. Files you select are processed entirely on your device using the browser's Canvas API. They are never uploaded, stored, or transmitted to any server.</p>
+PRIVACY_BODY = """<p>KiloPress is a browser-based tool. Files you select are processed entirely on your device using the browser's Canvas API. They are never uploaded, stored, or transmitted to any server.</p>
 <h2>What we collect</h2>
-<p>Nothing. SizeCraft has no server, no accounts, no analytics, no cookies and no advertising trackers. We do not collect personal data.</p>
+<p>Nothing. KiloPress has no server, no accounts, no analytics, no cookies and no advertising trackers. We do not collect personal data.</p>
 <h2>Third parties</h2>
 <p>The site is hosted on GitHub Pages, which may keep standard server logs (IP address, user agent) as described in GitHub's privacy statement. We do not have access to those logs.</p>
 <h2>Contact</h2>
 <p>Questions: <a href="mailto:chanix@qq.com">chanix@qq.com</a></p>"""
 
-TERMS_BODY = """<p>SizeCraft is provided free of charge, "as is", without warranty of any kind. Use it at your own risk.</p>
+TERMS_BODY = """<p>KiloPress is provided free of charge, "as is", without warranty of any kind. Use it at your own risk.</p>
 <h2>Use</h2>
-<p>You may use SizeCraft for personal or commercial work. Do not attempt to abuse the service.</p>
+<p>You may use KiloPress for personal or commercial work. Do not attempt to abuse the service.</p>
 <h2>No liability</h2>
 <p>We are not responsible for any loss of data, quality loss or other damage resulting from use of the tool. Keep backups of your original files.</p>
 <h2>Changes</h2>
@@ -229,7 +229,7 @@ def legal_page(title, body):
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html">Size<span>Craft</span></a>
+  <a class="brand" href="index.html">Kilo<span>Press</span></a>
   <nav class="top"><a href="index.html">All tools</a></nav>
 </div></header>
 <main class="wrap">
