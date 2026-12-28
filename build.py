@@ -67,11 +67,13 @@ NAV_LINKS = ["compress-image-to-100kb", "compress-image-to-50kb", "compress-phot
 def faq_items(kb):
     return [
         ("Is my image uploaded to a server?",
-         "No. The compressor runs entirely in your browser with the Canvas API. Your files never leave your device — there is no server to send them to."),
+         "No. The compressor runs entirely in your browser (MozJPEG compiled to WebAssembly, with a Canvas fallback). Your files never leave your device — there is no server to send them to."),
         (f"What if {kb} KB is too small for the image?",
          "The tool first lowers JPEG quality until it fits, then reduces image dimensions if needed. If it still cannot reach the target, you'll see a clear message."),
         ("Which formats are supported?",
          "Anything your browser can decode — JPG, PNG, WebP and AVIF. The output is always a universally compatible JPEG."),
+        ("What encoder is used?",
+         "MozJPEG compiled to WebAssembly (open-source jSquash project) runs in your browser — better compression than the browser's built-in Canvas JPEG encoder at the same quality. If WebAssembly cannot load, the tool falls back to Canvas automatically."),
     ]
 
 
