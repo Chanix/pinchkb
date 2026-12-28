@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://chanix.github.io/kilopress/sitemap.xml
+Sitemap: https://chanix.github.io/pinchkb/sitemap.xml

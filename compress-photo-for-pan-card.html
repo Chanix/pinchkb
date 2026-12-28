@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress Photo for PAN Card — to 50 KB — PinchKB</title>
+<meta name="description" content="PAN card applications need a small photo upload. Compress yours to 50 KB in your browser — nothing is uploaded.">
+<link rel="canonical" href="https://chanix.github.io/pinchkb/compress-photo-for-pan-card.html">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Compress Photo for PAN Card — to 50 KB — PinchKB", "url": "https://chanix.github.io/pinchkb/compress-photo-for-pan-card.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my image uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The compressor runs entirely in your browser (MozJPEG compiled to WebAssembly, with a Canvas fallback). Your files never leave your device — there is no server to send them to."}}, {"@type": "Question", "name": "What if 50 KB is too small for the image?", "acceptedAnswer": {"@type": "Answer", "text": "The tool first lowers JPEG quality until it fits, then reduces image dimensions if needed. If it still cannot reach the target, you'll see a clear message."}}, {"@type": "Question", "name": "Which formats are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Anything your browser can decode — JPG, PNG, WebP and AVIF. The output is always a universally compatible JPEG."}}, {"@type": "Question", "name": "What encoder is used?", "acceptedAnswer": {"@type": "Answer", "text": "MozJPEG compiled to WebAssembly (open-source jSquash project) runs in your browser — better compression than the browser's built-in Canvas JPEG encoder at the same quality. If WebAssembly cannot load, the tool falls back to Canvas automatically."}}]}]</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Pinch<span>KB</span></a>
+  <nav class="top"><a href="index.html">All tools</a><a href="compress-image-to-100kb.html">Compress Image To 100KB</a><a href="compress-image-to-50kb.html">Compress Image To 50KB</a><a href="compress-photo-to-50kb.html">Compress Photo To 50KB</a><a href="compress-jpg-to-100kb.html">Compress Jpg To 100KB</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Compress Photo for PAN Card — to 50 KB</h1>
+  <p class="lead">PAN card applications need a small photo upload. Compress yours to 50 KB in your browser — nothing is uploaded.</p>
+  <section class="tool" data-target-kb="50">
+    <div id="drop" class="dropzone"><div class="dz-hint">Drop images here, or click to browse</div></div>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+    <div class="row">
+      <label>Target size (KB): <input id="target" type="number" min="5" max="20480" value="50"></label>
+      <button id="go" disabled>Compress</button>
+    </div>
+    <ul id="results" class="results"></ul>
+    <p class="note">100% in your browser — files are never uploaded. Free, no sign-up, no watermark.</p>
+  </section>
+
+  <section class="content">
+    <h2>How to compress an image to 50 KB</h2>
+    <ol>
+      <li>Drop your photo into the box above (or click to browse).</li>
+      <li>The target size is already set to 50 KB — press <strong>Compress</strong>.</li>
+      <li>We search for the highest quality that still fits under 50 KB — shrinking the image only when quality alone cannot get there.</li>
+      <li>Download the result. Your file never leaves your device.</li>
+    </ol>
+    <h2>Why use PinchKB</h2>
+    <ul>
+      <li><strong>You set the limit — we solve for it.</strong> Tell us the maximum size and the format; we pick the encoder settings (and shrink only if we must) to return the best-looking file that still fits.</li>
+      <li><strong>No upload.</strong> All of it runs in your browser, so private photos stay on your computer.</li>
+      <li><strong>Free, no sign-up.</strong> No account, no watermark, no limits.</li>
+    </ul>
+    <h2>FAQ</h2>
+    <details><summary>Is my image uploaded to a server?</summary><p>No. The compressor runs entirely in your browser (MozJPEG compiled to WebAssembly, with a Canvas fallback). Your files never leave your device — there is no server to send them to.</p></details>
+<details><summary>What if 50 KB is too small for the image?</summary><p>The tool first lowers JPEG quality until it fits, then reduces image dimensions if needed. If it still cannot reach the target, you'll see a clear message.</p></details>
+<details><summary>Which formats are supported?</summary><p>Anything your browser can decode — JPG, PNG, WebP and AVIF. The output is always a universally compatible JPEG.</p></details>
+<details><summary>What encoder is used?</summary><p>MozJPEG compiled to WebAssembly (open-source jSquash project) runs in your browser — better compression than the browser's built-in Canvas JPEG encoder at the same quality. If WebAssembly cannot load, the tool falls back to Canvas automatically.</p></details>
+    <h2>Related tools</h2>
+    <div class="grid"><a href="compress-image-to-100kb.html">Compress Image To 100KB</a><a href="compress-image-to-50kb.html">Compress Image To 50KB</a><a href="compress-photo-to-50kb.html">Compress Photo To 50KB</a><a href="compress-jpg-to-100kb.html">Compress Jpg To 100KB</a><a href="compress-image-to-20kb.html">Compress Image To 20KB</a><a href="compress-image-to-200kb.html">Compress Image To 200KB</a></div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 PinchKB · <a href="index.html">All tools</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

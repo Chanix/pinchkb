@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""KiloPress static site builder — generates index + 20 SEO pages + sitemap."""
+"""PinchKB static site builder — generates index + 20 SEO pages + sitemap."""
 import os, json
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-BRAND = "KiloPress"
-BASE = "https://chanix.github.io/kilopress"  # free GitHub Pages URL; switch to custom/Cloudflare domain later
+BRAND = "PinchKB"
+BASE = "https://chanix.github.io/pinchkb"  # free GitHub Pages URL; switch to custom/Cloudflare domain later
 
 PAGES = [
     ("compress-image-to-20kb", 20, None),
@@ -51,6 +51,19 @@ PAGES = [
         "SSC and other government exam portals ask for small photo and signature uploads. Compress them to 50 KB in your browser — nothing is uploaded.")),
     ("compress-image-for-tnpsc", 50, ("Compress Image for TNPSC Application — to 50 KB",
         "TNPSC application portals have strict photo size limits. Compress your photo to 50 KB in your browser — nothing is uploaded.")),
+    ("compress-image-for-ibps", 50, ("Compress Image for IBPS Application — to 50 KB",
+        "IBPS exam portals ask for small photo and signature uploads. Get your photo under 50 KB in your browser — nothing is uploaded.")),
+    ("compress-image-for-upsc", 50, ("Compress Image for UPSC Application — to 50 KB",
+        "UPSC application forms have strict photo size limits. Compress your photo to 50 KB in your browser — nothing is uploaded.")),
+    ("compress-image-for-neet", 100, ("Compress Image for NEET Application — to 100 KB",
+        "NEET application portals cap photo uploads. Compress your photo to 100 KB in your browser — nothing is uploaded.")),
+    ("compress-photo-for-pan-card", 50, ("Compress Photo for PAN Card — to 50 KB",
+        "PAN card applications need a small photo upload. Compress yours to 50 KB in your browser — nothing is uploaded.")),
+    ("compress-photo-for-email", 200, ("Compress Photo for Email — to 200 KB",
+        "Email servers and corporate gateways cap attachment sizes. Compress photos to 200 KB in your browser — nothing is uploaded.")),
+    ("compress-image-to-2mb", 2048, None),
+    ("signature-10kb-to-20kb", 20, None),
+    ("photo-50kb-to-100kb", 100, None),
 ]
 
 TITLE_OVERRIDE = {s: (t, d) for s, k, ov in PAGES if ov for t, d in [ov]}
@@ -128,7 +141,7 @@ def page(slug, kb, title, desc, lead):
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html">Kilo<span>Press</span></a>
+  <a class="brand" href="index.html">Pinch<span>KB</span></a>
   <nav class="top"><a href="index.html">All tools</a>{nl}</nav>
 </div></header>
 <main class="wrap">
@@ -195,7 +208,7 @@ def index_page():
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html">Kilo<span>Press</span></a>
+  <a class="brand" href="index.html">Pinch<span>KB</span></a>
   <nav class="top"><a href="index.html">All tools</a></nav>
 </div></header>
 <main class="wrap">
@@ -227,17 +240,17 @@ def index_page():
 """
 
 
-PRIVACY_BODY = """<p>KiloPress is a browser-based tool. Files you select are processed entirely on your device using the browser's Canvas API. They are never uploaded, stored, or transmitted to any server.</p>
+PRIVACY_BODY = """<p>PinchKB is a browser-based tool. Files you select are processed entirely on your device using the browser's Canvas API. They are never uploaded, stored, or transmitted to any server.</p>
 <h2>What we collect</h2>
-<p>Nothing. KiloPress has no server, no accounts, no analytics, no cookies and no advertising trackers. We do not collect personal data.</p>
+<p>Nothing. PinchKB has no server, no accounts, no analytics, no cookies and no advertising trackers. We do not collect personal data.</p>
 <h2>Third parties</h2>
 <p>The site is hosted on GitHub Pages, which may keep standard server logs (IP address, user agent) as described in GitHub's privacy statement. We do not have access to those logs.</p>
 <h2>Contact</h2>
 <p>Questions: <a href="mailto:chanix@qq.com">chanix@qq.com</a></p>"""
 
-TERMS_BODY = """<p>KiloPress is provided free of charge, "as is", without warranty of any kind. Use it at your own risk.</p>
+TERMS_BODY = """<p>PinchKB is provided free of charge, "as is", without warranty of any kind. Use it at your own risk.</p>
 <h2>Use</h2>
-<p>You may use KiloPress for personal or commercial work. Do not attempt to abuse the service.</p>
+<p>You may use PinchKB for personal or commercial work. Do not attempt to abuse the service.</p>
 <h2>No liability</h2>
 <p>We are not responsible for any loss of data, quality loss or other damage resulting from use of the tool. Keep backups of your original files.</p>
 <h2>Changes</h2>
@@ -257,7 +270,7 @@ def legal_page(title, body):
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html">Kilo<span>Press</span></a>
+  <a class="brand" href="index.html">Pinch<span>KB</span></a>
   <nav class="top"><a href="index.html">All tools</a></nav>
 </div></header>
 <main class="wrap">
