@@ -18,6 +18,9 @@
   <h1>Compress an image to an exact KB size</h1>
   <p class="lead">Tell us the limit — 20 KB, 50 KB, 100 KB, 200 KB, 500 KB… — and we return the best-quality JPEG that still fits. No upload, no sign-up, free.</p>
   <section class="tool" data-target-kb="100">
+    <div class="row scenario-row"><label for="scenario">What is this file for?</label>
+      <select id="scenario"><option value="">Custom — just a KB limit</option></select></div>
+    <div id="specinfo" class="specinfo" style="display:none"></div>
     <div id="drop" class="dropzone"><div class="dz-hint">Drop images here, or click to browse</div></div>
     <input type="file" id="file" accept="image/*" multiple hidden>
     <div class="row">
@@ -30,6 +33,8 @@
   <section class="content">
     <h2>Popular targets</h2>
     <div class="grid"><a href="compress-image-to-20kb.html">Compress Image To 20KB</a><a href="compress-image-to-30kb.html">Compress Image To 30KB</a><a href="compress-image-to-50kb.html">Compress Image To 50KB</a><a href="compress-image-to-100kb.html">Compress Image To 100KB</a><a href="compress-image-to-150kb.html">Compress Image To 150KB</a><a href="compress-image-to-200kb.html">Compress Image To 200KB</a><a href="compress-image-to-300kb.html">Compress Image To 300KB</a><a href="compress-image-to-500kb.html">Compress Image To 500KB</a><a href="compress-image-to-1000kb.html">Compress Image To 1000KB</a><a href="compress-jpg-to-100kb.html">Compress Jpg To 100KB</a><a href="compress-jpg-to-200kb.html">Compress Jpg To 200KB</a><a href="compress-png-to-100kb.html">Compress Png To 100KB</a><a href="compress-png-to-500kb.html">Compress Png To 500KB</a><a href="compress-photo-to-50kb.html">Compress Photo To 50KB</a><a href="reduce-photo-size-to-100kb.html">Reduce Photo Size To 100KB</a><a href="resize-image-to-100kb.html">Resize Image To 100KB</a><a href="compress-image-for-visa-application.html">Compress Image for Visa Application — to 200 KB</a><a href="compress-image-for-exam-form.html">Compress Image for Exam Application Form — to 100 KB</a><a href="compress-image-for-job-application.html">Compress Image for Job Application — to 200 KB</a><a href="compress-passport-photo.html">Compress Passport Photo — to 100 KB</a><a href="compress-image-to-10kb.html">Compress Image To 10KB</a><a href="compress-photo-to-20kb.html">Compress Photo To 20KB</a><a href="reduce-photo-size-to-20kb.html">Reduce Photo Size To 20KB</a><a href="reduce-photo-size-to-50kb.html">Reduce Photo Size To 50KB</a><a href="compress-jpeg-to-20kb.html">Compress Jpeg To 20KB</a><a href="compress-jpeg-to-50kb.html">Compress Jpeg To 50KB</a><a href="compress-jpeg-to-100kb.html">Compress Jpeg To 100KB</a><a href="compress-png-to-50kb.html">Compress Png To 50KB</a><a href="compress-png-to-200kb.html">Compress Png To 200KB</a><a href="compress-signature-to-20kb.html">Compress Signature To 20KB</a><a href="compress-signature-to-30kb.html">Compress Signature To 30KB</a><a href="compress-signature-to-50kb.html">Compress Signature To 50KB</a><a href="compress-image-for-ssc-exam.html">Compress Image for SSC Exam Form — to 50 KB</a><a href="compress-image-for-tnpsc.html">Compress Image for TNPSC Application — to 50 KB</a><a href="compress-image-for-ibps.html">Compress Image for IBPS Application — to 50 KB</a><a href="compress-image-for-upsc.html">Compress Image for UPSC Application — to 50 KB</a><a href="compress-image-for-neet.html">Compress Image for NEET Application — to 100 KB</a><a href="compress-photo-for-pan-card.html">Compress Photo for PAN Card — to 50 KB</a><a href="compress-photo-for-email.html">Compress Photo for Email — to 200 KB</a><a href="compress-image-to-2mb.html">Compress Image To 2MB</a><a href="signature-10kb-to-20kb.html">Signature 10KB To 20KB</a><a href="photo-50kb-to-100kb.html">Photo 50KB To 100KB</a></div>
+    <h2>Official size requirements</h2>
+    <p>SSC, IBPS, UPSC, NEET, TNPSC, PAN, passport, US visa, business licences and academic documents each have their own upload rules. Open the <a href="specs.html">size requirement library</a> — choose the form, and we set the KB limit, pixels and format for you.</p>
     <h2>How it works</h2>
     <p>You name the limit. We search for the highest quality that still fits at or under it, and only reduce the image dimensions when quality alone cannot get there. The output is always at or under your target size — the encoder, the settings and the math are our problem.</p>
     <h2>FAQ</h2>
@@ -39,7 +44,7 @@
 <details><summary>What encoder is used?</summary><p>MozJPEG compiled to WebAssembly (open-source jSquash project) runs in your browser — better compression than the browser's built-in Canvas JPEG encoder at the same quality. If WebAssembly cannot load, the tool falls back to Canvas automatically.</p></details>
   </section>
 </main>
-<footer><div class="wrap">© 2026 PinchKB · <a href="index.html">All tools</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
+<footer><div class="wrap">© 2026 PinchKB · <a href="index.html">All tools</a> · <a href="specs.html">Size specs</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

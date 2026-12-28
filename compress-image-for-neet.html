@@ -17,7 +17,10 @@
 <main class="wrap">
   <h1>Compress Image for NEET Application — to 100 KB</h1>
   <p class="lead">NEET application portals cap photo uploads. Compress your photo to 100 KB in your browser — nothing is uploaded.</p>
-  <section class="tool" data-target-kb="100">
+  <section class="tool" data-target-kb="100" data-scenario="neet-photo">
+    <div class="row scenario-row"><label for="scenario">What is this file for?</label>
+      <select id="scenario"><option value="">Custom — just a KB limit</option></select></div>
+    <div id="specinfo" class="specinfo" style="display:none"></div>
     <div id="drop" class="dropzone"><div class="dz-hint">Drop images here, or click to browse</div></div>
     <input type="file" id="file" accept="image/*" multiple hidden>
     <div class="row">
@@ -29,6 +32,9 @@
   </section>
 
   <section class="content">
+    <h2>NEET (UG) passport photo — requirements</h2>
+  <table class="spec"><tr><th>Size</th><td>10–200 KB</td></tr><tr><th>Format</th><td>JPG</td></tr><tr><th>Notes</th><td>Passport-style photo, colour or B&amp;W, white/light background, ~80% face including ears, no mask; taken on or after 1 January of the exam year. The bulletin gives no pixel/cm dimensions.</td></tr><tr><th>Source</th><td>NEET (UG) 2026 Information Bulletin (nta.gov.in) via multiple guides (imgverter, usecropdesk, gyanpark) checked 2026-12 · checked 2026-12-28</td></tr></table>
+  <p class="note">Indicative only — always confirm on the official page of the form you are filling.</p>
     <h2>How to compress an image to 100 KB</h2>
     <ol>
       <li>Drop your photo into the box above (or click to browse).</li>
@@ -51,7 +57,7 @@
     <div class="grid"><a href="compress-image-to-100kb.html">Compress Image To 100KB</a><a href="compress-image-to-50kb.html">Compress Image To 50KB</a><a href="compress-photo-to-50kb.html">Compress Photo To 50KB</a><a href="compress-jpg-to-100kb.html">Compress Jpg To 100KB</a><a href="compress-image-to-20kb.html">Compress Image To 20KB</a><a href="compress-image-to-200kb.html">Compress Image To 200KB</a></div>
   </section>
 </main>
-<footer><div class="wrap">© 2026 PinchKB · <a href="index.html">All tools</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
+<footer><div class="wrap">© 2026 PinchKB · <a href="index.html">All tools</a> · <a href="specs.html">Size specs</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -17,7 +17,10 @@
 <main class="wrap">
   <h1>Compress Image for TNPSC Application — to 50 KB</h1>
   <p class="lead">TNPSC application portals have strict photo size limits. Compress your photo to 50 KB in your browser — nothing is uploaded.</p>
-  <section class="tool" data-target-kb="50">
+  <section class="tool" data-target-kb="50" data-scenario="tnpsc-photo">
+    <div class="row scenario-row"><label for="scenario">What is this file for?</label>
+      <select id="scenario"><option value="">Custom — just a KB limit</option></select></div>
+    <div id="specinfo" class="specinfo" style="display:none"></div>
     <div id="drop" class="dropzone"><div class="dz-hint">Drop images here, or click to browse</div></div>
     <input type="file" id="file" accept="image/*" multiple hidden>
     <div class="row">
@@ -29,6 +32,9 @@
   </section>
 
   <section class="content">
+    <h2>TNPSC photograph (with name &amp; date) — requirements</h2>
+  <table class="spec"><tr><th>Size</th><td>20–50 KB</td></tr><tr><th>Format</th><td>JPG</td></tr><tr><th>Dimensions</th><td>130×170 px · 3.5 cm wide x 4.5 cm high (the notice also prints 130x170 px; the two do not agree at 200 DPI — upload pages check pixels, so use 130x170 px) · 200 DPI</td></tr><tr><th>Notes</th><td>Colour studio photo (not selfie) against white background, front view, both ears and part of the neck visible, taken on/after the notification date. Candidate&#x27;s name and the date of photography must be printed at the underside.</td></tr><tr><th>Source</th><td>TNPSC Notification No. 11/2025 (Group II &amp; IIA), paras 3.3-3.5 via signvalid.in; corroborated by prepmatic.in / pixmidas.com / tnpscphoto.com · checked 2026-12-28</td></tr></table>
+  <p class="note">Indicative only — always confirm on the official page of the form you are filling.</p>
     <h2>How to compress an image to 50 KB</h2>
     <ol>
       <li>Drop your photo into the box above (or click to browse).</li>
@@ -51,7 +57,7 @@
     <div class="grid"><a href="compress-image-to-100kb.html">Compress Image To 100KB</a><a href="compress-image-to-50kb.html">Compress Image To 50KB</a><a href="compress-photo-to-50kb.html">Compress Photo To 50KB</a><a href="compress-jpg-to-100kb.html">Compress Jpg To 100KB</a><a href="compress-image-to-20kb.html">Compress Image To 20KB</a><a href="compress-image-to-200kb.html">Compress Image To 200KB</a></div>
   </section>
 </main>
-<footer><div class="wrap">© 2026 PinchKB · <a href="index.html">All tools</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
+<footer><div class="wrap">© 2026 PinchKB · <a href="index.html">All tools</a> · <a href="specs.html">Size specs</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

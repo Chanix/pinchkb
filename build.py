@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """PinchKB static site builder — generates index + 20 SEO pages + sitemap."""
-import os, json
+import os, json, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BRAND = "PinchKB"
@@ -69,6 +69,61 @@ PAGES = [
 TITLE_OVERRIDE = {s: (t, d) for s, k, ov in PAGES if ov for t, d in [ov]}
 KB_OF = {s: k for s, k, ov in PAGES}
 
+# ---- scenario spec library (specs.json) ----
+SPECS = json.load(open(os.path.join(ROOT, "specs.json"), encoding="utf-8"))
+SPEC_BY_ID = {s["id"]: s for s in SPECS["scenarios"]}
+SCENARIO_BY_SLUG = {
+    "compress-image-for-ssc-exam": "ssc-photo",
+    "compress-image-for-tnpsc": "tnpsc-photo",
+    "compress-image-for-ibps": "ibps-photo",
+    "compress-image-for-upsc": "upsc-photo",
+    "compress-image-for-neet": "neet-photo",
+    "compress-photo-for-pan-card": "pan-photo-esign",
+    "compress-image-for-visa-application": "us-visa-photo",
+    "compress-passport-photo": "passport-icao",
+    "compress-photo-for-email": "email-photo",
+}
+
+
+def kb_text(s):
+    if s.get("kb_min") and s.get("kb_max"):
+        return f"{s['kb_min']}\u2013{s['kb_max']} KB"
+    if s.get("kb_max"):
+        return f"\u2264 {s['kb_max']} KB"
+    if s.get("kb_min"):
+        return f"\u2265 {s['kb_min']} KB"
+    return ""
+
+
+def dim_text(s):
+    dim = []
+    if isinstance(s.get("width_px"), int) and isinstance(s.get("height_px"), int):
+        dim.append(f"{s['width_px']}\u00d7{s['height_px']} px")
+    elif s.get("width_px"):
+        w = s["width_px"]
+        dim.append(f"\u2265 {w[0]} px" if isinstance(w, list) else f"{w} px")
+    if s.get("size_cm"):
+        dim.append(s["size_cm"])
+    if s.get("dpi"):
+        dim.append(f"{s['dpi']} DPI")
+    return " \u00b7 ".join(dim)
+
+
+def spec_section(s):
+    rows = ""
+    if kb_text(s):
+        rows += f"<tr><th>Size</th><td>{kb_text(s)}</td></tr>"
+    if s.get("format"):
+        rows += f"<tr><th>Format</th><td>{html.escape(s['format'])}</td></tr>"
+    if dim_text(s):
+        rows += f"<tr><th>Dimensions</th><td>{html.escape(dim_text(s))}</td></tr>"
+    if s.get("notes"):
+        rows += f"<tr><th>Notes</th><td>{html.escape(s['notes'])}</td></tr>"
+    rows += f"<tr><th>Source</th><td>{html.escape(s.get('source') or '')} \u00b7 checked {html.escape(s.get('checked') or '')}</td></tr>"
+    return f"""<h2>{html.escape(s['title'])} \u2014 requirements</h2>
+  <table class="spec">{rows}</table>
+  <p class="note">Indicative only \u2014 always confirm on the official page of the form you are filling.</p>"""
+
 
 def default_title(slug):
     return slug.replace("-", " ").title().replace("Kb", "KB").replace("Mb", "MB")
@@ -108,6 +163,10 @@ def related_links(slug):
 
 
 def page(slug, kb, title, desc, lead):
+    sid = SCENARIO_BY_SLUG.get(slug)
+    s = SPEC_BY_ID.get(sid) if sid else None
+    ds = f' data-scenario="{sid}"' if sid else ""
+    spec_html = spec_section(s) if s else ""
     canonical = f"{BASE}/{slug}.html"
     ld = [{
         "@context": "https://schema.org",
@@ -147,7 +206,10 @@ def page(slug, kb, title, desc, lead):
 <main class="wrap">
   <h1>{title}</h1>
   <p class="lead">{lead}</p>
-  <section class="tool" data-target-kb="{kb}">
+  <section class="tool" data-target-kb="{kb}"{ds}>
+    <div class="row scenario-row"><label for="scenario">What is this file for?</label>
+      <select id="scenario"><option value="">Custom — just a KB limit</option></select></div>
+    <div id="specinfo" class="specinfo" style="display:none"></div>
     <div id="drop" class="dropzone"><div class="dz-hint">Drop images here, or click to browse</div></div>
     <input type="file" id="file" accept="image/*" multiple hidden>
     <div class="row">
@@ -159,6 +221,7 @@ def page(slug, kb, title, desc, lead):
   </section>
 
   <section class="content">
+    {spec_html}
     <h2>How to compress an image to {kb} KB</h2>
     <ol>
       <li>Drop your photo into the box above (or click to browse).</li>
@@ -178,7 +241,7 @@ def page(slug, kb, title, desc, lead):
     {related_links(slug)}
   </section>
 </main>
-<footer><div class="wrap">© 2026 {BRAND} · <a href="index.html">All tools</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
+<footer><div class="wrap">© 2026 {BRAND} · <a href="index.html">All tools</a> · <a href="specs.html">Size specs</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>
@@ -215,6 +278,9 @@ def index_page():
   <h1>Compress an image to an exact KB size</h1>
   <p class="lead">Tell us the limit — 20 KB, 50 KB, 100 KB, 200 KB, 500 KB… — and we return the best-quality JPEG that still fits. No upload, no sign-up, free.</p>
   <section class="tool" data-target-kb="100">
+    <div class="row scenario-row"><label for="scenario">What is this file for?</label>
+      <select id="scenario"><option value="">Custom — just a KB limit</option></select></div>
+    <div id="specinfo" class="specinfo" style="display:none"></div>
     <div id="drop" class="dropzone"><div class="dz-hint">Drop images here, or click to browse</div></div>
     <input type="file" id="file" accept="image/*" multiple hidden>
     <div class="row">
@@ -227,13 +293,15 @@ def index_page():
   <section class="content">
     <h2>Popular targets</h2>
     <div class="grid">{grid}</div>
+    <h2>Official size requirements</h2>
+    <p>SSC, IBPS, UPSC, NEET, TNPSC, PAN, passport, US visa, business licences and academic documents each have their own upload rules. Open the <a href="specs.html">size requirement library</a> — choose the form, and we set the KB limit, pixels and format for you.</p>
     <h2>How it works</h2>
     <p>You name the limit. We search for the highest quality that still fits at or under it, and only reduce the image dimensions when quality alone cannot get there. The output is always at or under your target size — the encoder, the settings and the math are our problem.</p>
     <h2>FAQ</h2>
     {faq_block(100)}
   </section>
 </main>
-<footer><div class="wrap">© 2026 {BRAND} · <a href="index.html">All tools</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
+<footer><div class="wrap">© 2026 {BRAND} · <a href="index.html">All tools</a> · <a href="specs.html">Size specs</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>
@@ -279,19 +347,61 @@ def legal_page(title, body):
     {body}
   </section>
 </main>
-<footer><div class="wrap">© 2026 {BRAND} · <a href="index.html">All tools</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
+<footer><div class="wrap">© 2026 {BRAND} · <a href="index.html">All tools</a> · <a href="specs.html">Size specs</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
+</body>
+</html>
+"""
+
+
+def specs_page():
+    order = {"IN": 0, "US": 1, "CN": 2, "*": 3}
+    blocks = ""
+    for s in sorted(SPECS["scenarios"], key=lambda x: (order.get(x.get("country"), 9), x["id"])):
+        blocks += f'<section id="{html.escape(s["id"])}" class="spec-block">{spec_section(s)}</section>\n'
+    title = "Photo &amp; Document Size Requirements by Form (2026)"
+    title_plain = "Photo & Document Size Requirements by Form (2026)"
+    desc = "Upload size requirements by form — KB range, pixels, format and notes with sources: SSC, IBPS, UPSC, NEET, TNPSC, PAN, passport, US visa, business licences and academic documents."
+    canonical = f"{BASE}/specs.html"
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": title_plain, "url": canonical}
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} — {BRAND}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canonical}">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{json.dumps(ld)}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html">Pinch<span>KB</span></a>
+  <nav class="top"><a href="index.html">All tools</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Photo &amp; document size requirements by form</h1>
+  <p class="lead">Every form wants its own KB range, pixel size and format. Pick your form below and PinchKB sets the limit and returns a file that meets it — in your browser, nothing uploaded.</p>
+  <p class="note">Compiled from official notices and portal instructions (checked {html.escape(SPECS["meta"]["updated"])}). Indicative only — portals change rules; always confirm on the official page of the form you are filling.</p>
+  <section class="content">
+  {blocks}
+  </section>
+</main>
+<footer><div class="wrap">© 2026 {BRAND} · <a href="index.html">All tools</a> · <a href="specs.html">Size specs</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
 </body>
 </html>
 """
 
 
 def main():
-    urls = [BASE + "/"]
+    urls = [BASE + "/", BASE + "/specs.html"]
     for fn, t, b in (("privacy.html", "Privacy Policy", PRIVACY_BODY), ("terms.html", "Terms of Use", TERMS_BODY)):
         with open(os.path.join(ROOT, fn), "w", encoding="utf-8") as f:
             f.write(legal_page(t, b))
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(index_page())
+    with open(os.path.join(ROOT, "specs.html"), "w", encoding="utf-8") as f:
+        f.write(specs_page())
     for slug, kb, ov in PAGES:
         t = TITLE_OVERRIDE.get(slug, (default_title(slug), None))
         title = t[0]

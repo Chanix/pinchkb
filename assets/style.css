@@ -19,6 +19,18 @@ h1{font-size:clamp(26px,4.5vw,36px);line-height:1.2;margin:34px 0 10px;letter-sp
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
 .row label{font-size:14px;color:var(--muted)}
 input[type=number]{width:110px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;max-width:100%}
+.scenario-row{margin-top:0;margin-bottom:12px}
+.scenario-row label{font-weight:600;color:var(--ink)}
+.specinfo{font-size:13px;line-height:1.55;color:#2a3140;background:#f2f7ff;border:1px solid #cfe0ff;border-radius:9px;padding:10px 12px;margin:0 0 12px}
+.specinfo small{color:var(--muted)}
+.verdict{display:inline-block;margin-left:4px;font-size:13px;font-weight:600}
+.verdict.ok{color:var(--ok)}
+.verdict.warn{color:#b45309}
+table.spec{border-collapse:collapse;margin:10px 0 4px;font-size:14px;width:100%}
+table.spec th{text-align:left;color:var(--muted);font-weight:600;padding:6px 10px 6px 0;vertical-align:top;width:130px;white-space:nowrap}
+table.spec td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}
+.spec-block{margin-top:6px}
 button{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
 button:disabled{background:#a9c4f5;cursor:not-allowed}
 .results{list-style:none;margin:14px 0 0;padding:0}

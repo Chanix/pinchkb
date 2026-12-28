@@ -18,6 +18,9 @@
   <h1>Compress Image To 10KB</h1>
   <p class="lead">Your limit: 10 KB. We find the best-quality JPEG that still fits under it — right in your browser, nothing uploaded.</p>
   <section class="tool" data-target-kb="10">
+    <div class="row scenario-row"><label for="scenario">What is this file for?</label>
+      <select id="scenario"><option value="">Custom — just a KB limit</option></select></div>
+    <div id="specinfo" class="specinfo" style="display:none"></div>
     <div id="drop" class="dropzone"><div class="dz-hint">Drop images here, or click to browse</div></div>
     <input type="file" id="file" accept="image/*" multiple hidden>
     <div class="row">
@@ -29,6 +32,7 @@
   </section>
 
   <section class="content">
+    
     <h2>How to compress an image to 10 KB</h2>
     <ol>
       <li>Drop your photo into the box above (or click to browse).</li>
@@ -51,7 +55,7 @@
     <div class="grid"><a href="compress-image-to-100kb.html">Compress Image To 100KB</a><a href="compress-image-to-50kb.html">Compress Image To 50KB</a><a href="compress-photo-to-50kb.html">Compress Photo To 50KB</a><a href="compress-jpg-to-100kb.html">Compress Jpg To 100KB</a><a href="compress-image-to-20kb.html">Compress Image To 20KB</a><a href="compress-image-to-200kb.html">Compress Image To 200KB</a></div>
   </section>
 </main>
-<footer><div class="wrap">© 2026 PinchKB · <a href="index.html">All tools</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
+<footer><div class="wrap">© 2026 PinchKB · <a href="index.html">All tools</a> · <a href="specs.html">Size specs</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

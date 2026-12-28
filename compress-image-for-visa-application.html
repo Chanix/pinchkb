@@ -17,7 +17,10 @@
 <main class="wrap">
   <h1>Compress Image for Visa Application — to 200 KB</h1>
   <p class="lead">Visa portals often cap uploads at a few hundred KB. Shrink your photo to fit — in your browser, without uploading it anywhere.</p>
-  <section class="tool" data-target-kb="200">
+  <section class="tool" data-target-kb="200" data-scenario="us-visa-photo">
+    <div class="row scenario-row"><label for="scenario">What is this file for?</label>
+      <select id="scenario"><option value="">Custom — just a KB limit</option></select></div>
+    <div id="specinfo" class="specinfo" style="display:none"></div>
     <div id="drop" class="dropzone"><div class="dz-hint">Drop images here, or click to browse</div></div>
     <input type="file" id="file" accept="image/*" multiple hidden>
     <div class="row">
@@ -29,6 +32,9 @@
   </section>
 
   <section class="content">
+    <h2>US visa (DS-160) digital photo — requirements</h2>
+  <table class="spec"><tr><th>Size</th><td>≤ 240 KB</td></tr><tr><th>Format</th><td>JPEG</td></tr><tr><th>Dimensions</th><td>≥ 600 px</td></tr><tr><th>Notes</th><td>Square aspect ratio (height = width), minimum 600x600 px, equal to or less than 240 kB, 2x2 inch (51x51 mm). Official Department of State requirement; photo tool available at travel.state.gov.</td></tr><tr><th>Source</th><td>travel.state.gov — Digital Image Requirements / Photo Requirements (fetched 2026-12-28) · checked 2026-12-28</td></tr></table>
+  <p class="note">Indicative only — always confirm on the official page of the form you are filling.</p>
     <h2>How to compress an image to 200 KB</h2>
     <ol>
       <li>Drop your photo into the box above (or click to browse).</li>
@@ -51,7 +57,7 @@
     <div class="grid"><a href="compress-image-to-100kb.html">Compress Image To 100KB</a><a href="compress-image-to-50kb.html">Compress Image To 50KB</a><a href="compress-photo-to-50kb.html">Compress Photo To 50KB</a><a href="compress-jpg-to-100kb.html">Compress Jpg To 100KB</a><a href="compress-image-to-20kb.html">Compress Image To 20KB</a><a href="compress-image-to-200kb.html">Compress Image To 200KB</a></div>
   </section>
 </main>
-<footer><div class="wrap">© 2026 PinchKB · <a href="index.html">All tools</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
+<footer><div class="wrap">© 2026 PinchKB · <a href="index.html">All tools</a> · <a href="specs.html">Size specs</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="mailto:chanix@qq.com">Contact</a></div></footer>
 <script src="assets/app.js"></script>
 </body>
 </html>
